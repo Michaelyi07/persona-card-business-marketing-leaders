@@ -1,0 +1,136 @@
+{
+  "persona": {
+    "persona_id": "P-M2",
+    "role_label": "中大型企业的业务或市场负责人",
+    "role_label_en": "Business and Marketing Leaders of mid-to-large enterprises",
+    "company_type": {
+      "categories": ["制造集团（多事业部）", "行业软件/SaaS 厂商", "工业品与设备供应商", "专业服务连锁机构"],
+      "size_range": "营收 3 亿至 30 亿人民币区间，员工 300 至 3000 人（虚构示意区间）",
+      "note": "仅使用类别标签，不出现任何真实企业名称"
+    },
+    "join_goals": ["拓展合作伙伴", "寻找创新供应商", "品牌曝光"],
+    "join_goals_priority_note": "本条排序为研究待验证项（见假设 H6）",
+    "decision_chain": [
+      {
+        "node_key": "initiator",
+        "role": "业务/市场负责人（本画像本人）",
+        "veto_power": "无否决权，但握有发起权与方案话语权",
+        "typical_cycle_days": 14,
+        "description": "发起加入申请，准备价值说明与预算理由，说服上一级进入审批流程"
+      },
+      {
+        "node_key": "budget_approver",
+        "role": "CFO/CEO（按金额分档）",
+        "veto_power": "有，可否决或压减预算",
+        "typical_cycle_days": 10,
+        "description": "审预算合理性：对照季度市场费用盘子，评估预期回报是否可衡量"
+      },
+      {
+        "node_key": "security_review",
+        "role": "IT/信息安全负责人",
+        "veto_power": "有，对涉及数据共享的方案有一票暂停权",
+        "typical_cycle_days": 7,
+        "description": "审查会员数据共享边界、企业信息暴露面与数据出境风险（本条为研究待验证项，见 H2）"
+      },
+      {
+        "node_key": "procurement",
+        "role": "采购/法务",
+        "veto_power": "有，对合同条款与付款方式有修改权",
+        "typical_cycle_days": 12,
+        "description": "核合同模板、发票与付款周期，年费类合同通常走标准框架"
+      }
+    ],
+    "budget_habits": {
+      "cycle": "预算按季度编制与审批，年度只做框架核定（季度制为假设，见 H3）",
+      "approval_rule": "年费类支出走预算内审批，期望内部签字不超过 2 个（见 H7）；超预算需上会",
+      "sensitivity": "对不可量化的回报最敏感，要求每项支出能挂到商机或线索口径上"
+    },
+    "event_expectations": {
+      "events": "期望小规模、可点名预约的行业闭门活动，反感无议程的泛社交场面",
+      "matchmaking": "期望平台先按行业与需求做 1 对 1 精准引荐，再安排线下见面对象（偏好比例为待验证项，见 H5）",
+      "before_after": "参加前希望拿到与会者画像摘要，参加后 48 小时内收到引荐跟进清单"
+    },
+    "value_measurement": [
+      {
+        "metric_key": "partner_sourced_pipeline_ratio",
+        "name": "合作伙伴来源商机占比",
+        "formula": "合作伙伴来源商机金额 ÷ 商机总金额（按季度统计）",
+        "measurement_criteria": "商机来源字段由 CRM 归因规则固定；只统计已进入验证阶段的商机；季度窗口对齐自然季度",
+        "data_source": "CRM 商机表"
+      },
+      {
+        "metric_key": "cost_per_qualified_lead",
+        "name": "单个合格线索成本",
+        "formula": "市场与活动总花费 ÷ 合格线索数",
+        "measurement_criteria": "合格线索按 MQL 评分门槛定义；花费含平台年费分摊、活动差旅与物料",
+        "data_source": "CRM 线索表 + 市场费用台账"
+      },
+      {
+        "metric_key": "event_roi",
+        "name": "活动归因投产比",
+        "formula": "活动归因商机数 ÷ 参加活动场次",
+        "measurement_criteria": "归因以带参报名链接（UTM）与跟进记录为准；仅统计报名后 90 天内成立的商机",
+        "data_source": "活动报名系统 + CRM 商机表"
+      }
+    ],
+    "concerns": ["信息安全", "时间成本"],
+    "concerns_detail": {
+      "信息安全": "担心企业通讯录、报价与客户名单在会员侧可见；要求平台明确数据可见性边界与最小暴露原则",
+      "时间成本": "每次参与要能折算成商机产出；对无归因机制的活动默认视为纯成本"
+    },
+    "fictional_quote": "「我每季度只看一个数：合作伙伴带来的商机占比。活动办得再热闹，没有归因到商机的产出，预算会上就是白跑。」——虚构引语，非任何真实人物",
+    "research_flagged_items": [
+      "join_goals 的优先级排序（H6）",
+      "decision_chain 中 security_review 节点的触发条件（H2）",
+      "budget_habits 的季度编制节奏（H3）与签字数量（H7）",
+      "event_expectations 中 1 对 1 引荐偏好比例（H5）",
+      "concerns 的排序：信息安全先于时间成本（H4）",
+      "value_measurement 中合作伙伴来源口径是否为第一指标（H1）",
+      "decision_chain 各节点 typical_cycle_days 区间"
+    ]
+  },
+  "hypotheses": [
+    {
+      "hypothesis_id": "H1",
+      "statement": "业务/市场负责人的第一价值指标是合作伙伴来源商机占比，而不是活动出席量",
+      "validation_method": "12 次结构化访谈 + 受访企业销售口径复核",
+      "pass_threshold": "≥ 8/12 受访者把 pipeline 类指标列为第一衡量口径"
+    },
+    {
+      "hypothesis_id": "H2",
+      "statement": "任何涉及数据共享的环节都会在预算审批前触发信息安全评审",
+      "validation_method": "决策链走查问卷（按企业逐节点确认）",
+      "pass_threshold": "≥ 80% 受访企业存在独立安全评审节点"
+    },
+    {
+      "hypothesis_id": "H3",
+      "statement": "会员类预算按季度编制，兴趣高峰出现在 Q1 与 Q3 规划窗口",
+      "validation_method": "预算日历问卷（按季度标记决策窗口）",
+      "pass_threshold": "≥ 60% 受访企业按季度编制可支配市场预算"
+    },
+    {
+      "hypothesis_id": "H4",
+      "statement": "加入决策的主要反对意见按序为：信息安全、时间成本",
+      "validation_method": "异议排序问卷（多选 + 排序题）",
+      "pass_threshold": "两项同时位列前二的受访者 ≥ 70%"
+    },
+    {
+      "hypothesis_id": "H5",
+      "statement": "至少 70% 的目标用户明确偏好 1 对 1 精准引荐多于大型活动",
+      "validation_method": "偏好 A/B 问卷（等价描述、随机顺序）",
+      "pass_threshold": "偏好引荐的受访者 ≥ 70%"
+    },
+    {
+      "hypothesis_id": "H6",
+      "statement": "品牌曝光在加入决策中的权重次于商机获取",
+      "validation_method": "目标权重打分问卷（100 分分配）",
+      "pass_threshold": "商机获取权重 > 品牌曝光权重的受访者 ≥ 60%"
+    },
+    {
+      "hypothesis_id": "H7",
+      "statement": "年费类支出的审批需要不超过 2 个内部签字",
+      "validation_method": "审批链走查（签字节点计数）",
+      "pass_threshold": "受访企业签字数中位数 ≤ 2"
+    }
+  ]
+}

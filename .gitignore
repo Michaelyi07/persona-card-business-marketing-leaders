@@ -1,0 +1,7 @@
+evidence/_preview.png
+evidence/precheck_result_*.json
+evidence/waiter_result_*.json
+evidence/submit_2794.py
+solution_text.txt
+__pycache__/
+*.pyc

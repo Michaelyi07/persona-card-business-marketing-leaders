@@ -1,0 +1,6 @@
+[PASS] G1 decision_chain: nodes=4 keys=['initiator', 'budget_approver', 'security_review', 'procurement']
+[PASS] G2 value_measurement: metrics=3 keys=['partner_sourced_pipeline_ratio', 'cost_per_qualified_lead', 'event_roi']
+[PASS] G3 hypotheses: count=7 (>=5), csv_rows=7, ids=['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7']
+[PASS] G4 fictional_scan: hits=zero; fictional_marked=True; join_goals_verbatim=True; concerns_verbatim=True
+[PASS] G5 pdf_single_page: pages=1
+VERIFY: PASS
