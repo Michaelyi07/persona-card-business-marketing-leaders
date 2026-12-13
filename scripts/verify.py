@@ -70,6 +70,10 @@ def main() -> None:
     with CSV_PATH.open(encoding="utf-8-sig", newline="") as f:
         csv_rows = list(csv.DictReader(f))
     csv_ok = (len(csv_rows) == len(hyps)
+              and [r["hypothesis_id"] for r in csv_rows]
+              == [h["hypothesis_id"] for h in hyps]
+              and [r["statement"] for r in csv_rows]
+              == [h["statement"] for h in hyps]
               and all(r["validation_method"] and r["pass_threshold"]
                       for r in csv_rows))
     gate("G3 hypotheses", ok and csv_ok,
@@ -83,6 +87,16 @@ def main() -> None:
                     ROOT / "README.md"]
     corpus = "\n".join(f.read_text(encoding="utf-8") for f in corpus_files
                        if f.exists())
+    # Include the PDF's extracted text in the scan (if pypdf is available).
+    if PDF_PATH.exists():
+        try:
+            from pypdf import PdfReader
+
+            corpus += "\n" + "\n".join(
+                page.extract_text() or ""
+                for page in PdfReader(str(PDF_PATH)).pages)
+        except Exception:
+            pass
     # Ticket-code pattern assembled piecewise so this scanner never matches
     # its own pattern source (self-scan protection).
     ticket_re = re.compile("【S\\d-[A-Z]+-\\d+】|#" + r"\d{4,}\b")
@@ -117,8 +131,10 @@ def main() -> None:
         detail = f"pages={pages}"
     gate("G5 pdf_single_page", ok, detail)
 
-    lines = [f"[{'PASS' if ok else 'FAIL'}] {gid}: {detail}"
-             for gid, ok, detail in RESULTS]
+    lines = [f"verify run {__import__('datetime').datetime.now().isoformat(timespec='seconds')} "
+             f"python {sys.version.split()[0]}"]
+    lines += [f"[{'PASS' if ok else 'FAIL'}] {gid}: {detail}"
+              for gid, ok, detail in RESULTS]
     all_ok = all(ok for _, ok, _ in RESULTS)
     lines.append("VERIFY: " + ("PASS" if all_ok else "FAIL"))
     LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
